@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f2f2f2; }
+        .container { max-width: 500px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); text-align: center; }
+        h2 { margin-bottom: 20px; }
+        p { font-size: 18px; margin: 10px 0; }
+        a { display: inline-block; margin-top: 20px; text-decoration: none; padding: 10px 20px; background-color: #4CAF50; color: white; border-radius: 5px; }
+        a:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Prediction Result</h2>
+        <p><strong>Model:</strong> {{ model }}</p>
+        <p><strong>Fuel:</strong> {{ fuel }}</p>
+        <p><strong>Year:</strong> {{ year }}</p>
+        <p><strong>Transmission:</strong> {{ trans }}</p>
+        <p><strong>Engine Size:</strong> {{ engine }} L</p>
+        <hr>
+        <p><strong>Predicted Price:</strong> ${{ price }}</p>
+        <p><strong>Tax:</strong> {{ tax }}</p>
+        <p><strong>MPG:</strong> {{ mpg }}</p>
+        <p><strong>Mileage:</strong> {{ mileage }}</p>
+        <a href="/">Make Another Prediction</a>
+    </div>
+</body>
+</html>

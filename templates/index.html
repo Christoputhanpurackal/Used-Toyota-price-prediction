@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Toyota Car Prediction</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f2f2f2; }
+        .container { max-width: 500px; margin: 50px auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; margin-bottom: 20px; }
+        label { display: block; margin-top: 15px; }
+        select, input { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { margin-top: 20px; width: 100%; padding: 10px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Toyota Car Prediction</h2>
+        <form action="/predict" method="post">
+
+            <label for="model">Model:</label>
+            <select name="model" id="model" required>
+                {% for m in models %}
+                <option value="{{ m }}">{{ m }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="fuel">Fuel Type:</label>
+            <select name="fuel" id="fuel" required>
+                {% for f in fuels %}
+                <option value="{{ f }}">{{ f }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="year">Year:</label>
+            <input type="number" name="year" id="year" min="1990" max="2025" required>
+
+            <label for="transmission">Transmission:</label>
+            <select name="transmission" id="transmission" required>
+                {% for t in transmissions %}
+                <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="engineSize">Engine Size (L):</label>
+            <select name="engineSize" id="engineSize" required>
+                {% for e in engine_sizes %}
+                <option value="{{ e }}">{{ e }}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Predict</button>
+        </form>
+    </div>
+</body>
+</html>
